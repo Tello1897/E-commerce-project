@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LUXE | Haute Couture &amp; Tech</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        :root {
+            --primary: #D4AF37;
+            --background: #0A0A0A;
+            --surface: #141414;
+            --surface-accent: #1D1D1D;
+        }
+        @layer base {
+            body {
+                font-family: 'Inter', sans-serif;
+                @apply bg-[#0A0A0A] text-slate-100;
+            }
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+        }
+        .input-dark {
+            @apply bg-white/5 border-white/10 focus:border-[var(--primary)] focus:ring-0 transition-all rounded-none py-4 px-0 border-x-0 border-t-0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#D4AF37",
+                        "gold-light": "#F2D47E",
+                        "background": "#0A0A0A",
+                        "surface": "#141414"
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="antialiased">
+<div class="bg-primary text-black py-2.5 px-6 text-center font-bold text-[10px] tracking-[0.3em] uppercase relative z-[60]">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-4">
+<span>Limited Series: Reserve Your AirPods Pro (2nd Gen) — Priority Shipping Included</span>
+<div class="flex items-center gap-4 border-l border-black/20 pl-4">
+<div class="flex gap-3">
+<span class="flex items-baseline">02<span class="text-[8px] ml-0.5 opacity-60">H</span></span>
+<span class="flex items-baseline">45<span class="text-[8px] ml-0.5 opacity-60">M</span></span>
+<span class="flex items-baseline">12<span class="text-[8px] ml-0.5 opacity-60">S</span></span>
+</div>
+</div>
+</div>
+</div>
+<nav class="sticky top-0 w-full z-50 glass border-b border-white/5">
+<div class="max-w-7xl mx-auto px-8 h-24 flex items-center justify-between">
+<div class="flex items-center gap-16">
+<a class="flex items-center gap-3" href="javascript:alert(\'Sezione in arrivo!\')">
+<div class="text-primary">
+<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 48 48">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"></path>
+</svg>
+</div>
+<a href="index.html" class="text-2xl font-black tracking-tighter text-white hover:text-primary transition-colors">LUXE</a>
+</a>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-[11px] font-bold uppercase tracking-[0.2em] hover:text-primary transition-colors" href="products.html?category=tech">Tech</a>
+<a class="text-[11px] font-bold uppercase tracking-[0.2em] hover:text-primary transition-colors" href="products.html?category=sport">Sport</a>
+<a class="text-[11px] font-bold uppercase tracking-[0.2em] hover:text-primary transition-colors" href="products.html">Fragrance</a>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="hidden lg:flex items-center border-b border-white/10 py-1">
+<span class="material-symbols-outlined text-slate-400 text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs w-40 placeholder:text-slate-600 uppercase tracking-widest" placeholder="Search" type="text"/>
+</div>
+<button class="relative group">
+<span class="material-symbols-outlined text-slate-100 group-hover:text-primary transition-colors">shopping_bag</span>
+<span class="absolute -top-2 -right-2 w-4 h-4 bg-primary text-black text-[9px] font-black flex items-center justify-center rounded-full">3</span>
+</button>
+<button id="theme-toggle" class="hover:text-primary transition-colors mr-2">
+<span class="material-symbols-outlined theme-icon">light_mode</span>
+</button>
+<button class="hover:text-primary transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</nav>
+<header class="relative bg-background overflow-hidden min-h-[90vh] flex items-center">
+<div class="absolute inset-0 hero-glow"></div>
+<div class="max-w-7xl mx-auto px-8 py-20 flex flex-col lg:flex-row items-center gap-20 relative z-10">
+<div class="flex-1 text-center lg:text-left">
+<div class="inline-flex items-center gap-3 mb-8">
+<div class="h-[1px] w-8 bg-primary"></div>
+<span class="text-primary text-[11px] font-black tracking-[0.4em] uppercase">Autumn 2024 Collection</span>
+</div>
+<h1 class="text-6xl lg:text-[110px] font-black text-white leading-[0.9] tracking-tighter mb-10">
+                PURE<br/><span class="text-primary">SOUND.</span>
+</h1>
+<p class="text-slate-400 text-lg max-w-lg mb-12 leading-relaxed font-light">
+                Experience the intersection of acoustics and aesthetics. Our most advanced audio engineering yet, encased in a timeless form.
+            </p>
+<div class="flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start">
+<button class="group relative px-12 py-5 bg-primary text-black font-black uppercase tracking-widest text-xs hover:bg-white transition-all overflow-hidden">
+<span class="relative z-10">Acquire Now</span>
+</button>
+<button class="px-12 py-5 border border-white/20 text-white font-black uppercase tracking-widest text-xs hover:bg-white/5 transition-all">
+                    Discover More
+                </button>
+</div>
+</div>
+<div class="flex-1 relative group">
+<div class="absolute inset-0 bg-primary/20 blur-[160px] rounded-full scale-75 group-hover:scale-100 transition-transform duration-1000"></div>
+<img class="relative z-10 w-full h-auto drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)] transition-all duration-1000 group-hover:translate-y-[-15px]" data-alt="Premium wireless headphones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBd6B7GdHTRauVtTRHS1-qHepaJZ898F_fzNnV_WHVaYTuX-2iivI3yiNSH8uyT7uPS5nEDjJuxxczMHd-6I1oWAuAg7WN6YoL1URorA2-aEQSJsJvc83Af-o3Br0mbsqgFOyz48ui4gECOSzGcQloyf-hHgr9BOivTBC2AxxwOYVI9b0_qhPQOzauuX06xbfC3_yVVBFpNOdX2vqeOPAZoik6Liue1CO7gTkqX50DJVfIAT09j9m8HQVTlk_qtc7vf6f71vM46fBY"/>
+</div>
+</div>
+</header>
+<section class="border-y border-white/5 bg-surface/30 py-16">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-3 gap-16">
+<div class="flex flex-col items-center text-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl font-light">public</span>
+<div>
+<h4 class="font-black text-[10px] uppercase tracking-[0.3em] mb-1">Global Concierge</h4>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">Free Express Shipping Worldwide</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl font-light">verified_user</span>
+<div>
+<h4 class="font-black text-[10px] uppercase tracking-[0.3em] mb-1">Authenticated Luxury</h4>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">Certified 100% Original Products</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center gap-4">
+<span class="material-symbols-outlined text-primary text-2xl font-light">support_agent</span>
+<div>
+<h4 class="font-black text-[10px] uppercase tracking-[0.3em] mb-1">24/7 Dedicated Support</h4>
+<p class="text-[10px] text-slate-500 uppercase tracking-widest">Premium Personal Assistance</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-32 max-w-7xl mx-auto px-8">
+<div class="flex flex-col md:flex-row items-baseline justify-between mb-20 gap-4">
+<div>
+<span class="text-primary text-[10px] font-black tracking-[0.4em] uppercase mb-4 block">Categories</span>
+<h2 class="text-5xl font-black tracking-tighter text-white">Curated Collections</h2>
+</div>
+<a class="group text-slate-400 hover:text-primary transition-colors font-bold text-[10px] uppercase tracking-[0.3em] flex items-center gap-4" href="javascript:alert(\'Sezione in arrivo!\')">
+            Browse the Archive <span class="material-symbols-outlined text-lg group-hover:translate-x-2 transition-transform">trending_flat</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="group relative aspect-[3/4] overflow-hidden bg-surface">
+<img class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 opacity-40 group-hover:opacity-60" data-alt="High tech audio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1EgzIbK2ilA-4IblwG8Bg1pFWVZBNuohpQyGPLTJdeu3szy1FLIsKzzY9bD8nw8RovtZwiCwF5Dox_JamVR2Qtd090Aj1pyO5x56ZNsRo2z3fZ1aGESaFW56Pfdl5gteBydUWuMiDjaz6JCu4BIBi-05wAZkR1eC0TDOfrqbWaCFeRpZHEvDwsB7h7tfL1Wli8yJ3EmOmTd_UEusn8kv6sOnIdAFgsoV5oX3T1AGoHdAxeLPr8uDhsiwb6Z6Fdsx-Vy3Qb5U9UQ4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-12 left-10 right-10">
+<h3 class="text-2xl font-black mb-6 tracking-tight">Audio Engineering</h3>
+<button class="w-full py-4 border border-white/20 text-[10px] font-black uppercase tracking-[0.3em] group-hover:bg-primary group-hover:text-black group-hover:border-primary transition-all duration-500">Shop Technology</button>
+</div>
+</div>
+<div class="group relative aspect-[3/4] overflow-hidden bg-surface">
+<img class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 opacity-40 group-hover:opacity-60" data-alt="Sport aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJ_WFtt7ZwNax1_oalk9e2nJCY3wR5Z3aMcDLj3eYGQNbe80r3aEjHsnRi7AThcat7Ef_UQTWQjiGUfGYt2QrsRNQrLAUgK8ymSNPDydQztfF90YB9gaz_LUPTysnA9vmNKFRkSiCnCOjT6bMr0i-iVBgQLVEcQhgAN3N1GcgMM7u6l6zEoCa7jj3TD-JlCckhOr8B2ge_uOwdL5ki4YzHCT6umoqfufpqYgqkaNeZ6VKbJOXmCuHgECcymh8fLtPmvCiG9dhO4pE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-12 left-10 right-10">
+<h3 class="text-2xl font-black mb-6 tracking-tight">Athletic Apparel</h3>
+<button class="w-full py-4 border border-white/20 text-[10px] font-black uppercase tracking-[0.3em] group-hover:bg-primary group-hover:text-black group-hover:border-primary transition-all duration-500">Shop Sport</button>
+</div>
+</div>
+<div class="group relative aspect-[3/4] overflow-hidden bg-surface">
+<img class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 opacity-40 group-hover:opacity-60" data-alt="Fragrance bottle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPNUjxbT30OIekyxIF2X-4Fwe0O1iMqXIzkX9qpezw_IfPIMTlTNNuWUCy34rkkqswqSo1EqZ1S5091tZmDBm4KXBLpRTebZIvAyDTYAa8_15pOzKSefX63MrMFFJI5_eWE0AIre28tTbu8yLxaC0Mw5GNWLNuNBWvyzEqy9lki9h6lrr9PHgxyKFHuMj2wfYoUyR9d52Kx8lQkVweysdwoWxDLfonbkqBjBvA5PHSCKdd6Mbym3VCyp1jyqaGyLe71-ZgBe2PRs4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-12 left-10 right-10">
+<h3 class="text-2xl font-black mb-6 tracking-tight">Olfactory Art</h3>
+<button class="w-full py-4 border border-white/20 text-[10px] font-black uppercase tracking-[0.3em] group-hover:bg-primary group-hover:text-black group-hover:border-primary transition-all duration-500">Shop Fragrance</button>
+</div>
+</div>
+</div>
+</section>
+<section class="py-32 bg-white/[0.02]">
+<div class="max-w-7xl mx-auto px-8">
+<div class="mb-20 text-center">
+<span class="text-primary text-[10px] font-black tracking-[0.4em] uppercase mb-4 block">Seasonal Selection</span>
+<h2 class="text-5xl font-black tracking-tighter text-white">Top Sellers</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+<div class="group">
+<div class="relative aspect-square glass overflow-hidden mb-8 glow-hover transition-all duration-500 hover:-translate-y-2">
+<img class="w-full h-full object-cover scale-90 group-hover:scale-100 transition-transform duration-700" data-alt="AirPods Pro" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHYyk6rzVWGfHMrzag_RX1IS-Ds6_fzryrqJU_y23Ytfx6oy0xnHeRrRSNviuG9WRbhIleQzgVrAEoZc3jmipoOxq-KXbTAaZpf4krR3DUrm0dewcLXHhS8Q4q8tX4PKdU4-2mfpIgDo6tpFRbCrBXCntbCPI-vE_9XeNQ9diqYE1en46WDt7deCTNWuzhHqc4RVygQN9SxphiNuCFAYZs2GeRxDVTw689hfRzBqP5lnQX5oTpOAtjOcRntDw5SseJsm2Zy6WEp2Y"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<a href="checkout.html" class="bg-white text-black px-8 py-3 font-black text-[10px] uppercase tracking-widest hover:bg-primary transition-colors">Add to Cart</a>
+</div>
+<span class="absolute top-6 right-6 bg-primary text-black px-3 py-1 text-[8px] font-black uppercase tracking-tighter">Bestseller</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-bold text-white uppercase tracking-wider text-sm group-hover:text-primary transition-colors">AirPods Pro (2nd Gen)</h3>
+<p class="text-slate-500 text-[10px] uppercase tracking-widest">Active Noise Cancellation</p>
+<p class="text-primary font-black text-lg mt-4">$249.00</p>
+</div>
+</div>
+<div class="group">
+<div class="relative aspect-square glass overflow-hidden mb-8 glow-hover transition-all duration-500 hover:-translate-y-2">
+<img class="w-full h-full object-cover scale-90 group-hover:scale-100 transition-transform duration-700" data-alt="Soccer jersey" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtEIam9V3T7SWgK-zy4tP1fxbVLDXftFjM92-czEtILejXzGv4HRluF_R8N7dcfNmr0TwT92t0Jl4TNFgHv-BSG8sM0-dYavQ2KEf3UP9QU3Kf1-XsZi_jgWHZD9xZwmSV_48kGOO_Bavn4tyeTc7pzlEIwpKL6KthLweAITHZaaylsDfgm2CjpXpaaLjGQz5FENxlWQPwAIRsL0wER2cqZgfEvhbWzhP2W7IyZzuFyxwiknWsV10UH8Ct0JNh2ZANaPzg8v7mYeQ"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<a href="checkout.html" class="bg-white text-black px-8 py-3 font-black text-[10px] uppercase tracking-widest hover:bg-primary transition-colors">Add to Cart</a>
+</div>
+<span class="absolute top-6 right-6 bg-white/10 backdrop-blur text-white px-3 py-1 text-[8px] font-black uppercase tracking-tighter border border-white/20">Bestseller</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-bold text-white uppercase tracking-wider text-sm group-hover:text-primary transition-colors">Elite Club Jersey</h3>
+<p class="text-slate-500 text-[10px] uppercase tracking-widest">2024/25 Home Edition</p>
+<p class="text-primary font-black text-lg mt-4">$110.00</p>
+</div>
+</div>
+<div class="group">
+<div class="relative aspect-square glass overflow-hidden mb-8 glow-hover transition-all duration-500 hover:-translate-y-2">
+<img class="w-full h-full object-cover scale-90 group-hover:scale-100 transition-transform duration-700" data-alt="Fragrance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOpw0Gcglcz44YUS6lz6eSav1QKvON4PG6VQtQjRMKJ8T5vGBnSywIfATBsnQVQyqgM0z0KafGqcAJyJCGH31mOj74Dm6nWXyJaQZMUT5LbvrZu9ZOHbTz9oqo2IczxYK7e3_bNR1zAlbNy2YAsrSXW1QVBpzhyQ9s6DJnz3Bjjnv6sBS-JHrp5gfXV6AA7tO_Jx2yHLSKs7EPKg5d4S0QpVoLUqVDxJbVdtYT4r-_iR2Ol0ynp8PaUUsb3jOfDExLyVlml0tHDao"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<a href="checkout.html" class="bg-white text-black px-8 py-3 font-black text-[10px] uppercase tracking-widest hover:bg-primary transition-colors">Add to Cart</a>
+</div>
+<span class="absolute top-6 right-6 bg-white/10 backdrop-blur text-white px-3 py-1 text-[8px] font-black uppercase tracking-tighter border border-white/20">Bestseller</span>
+</div>
+<div class="space-y-2">
+<h3 class="font-bold text-white uppercase tracking-wider text-sm group-hover:text-primary transition-colors">Oud Wood Intense</h3>
+<p class="text-slate-500 text-[10px] uppercase tracking-widest">Parfum | 100ml</p>
+<p class="text-primary font-black text-lg mt-4">$185.00</p>
+</div>
+</div>
+<div class="group">
+<div class="relative aspect-square glass overflow-hidden mb-8 glow-hover transition-all duration-500 hover:-translate-y-2">
+<img class="w-full h-full object-cover scale-90 group-hover:scale-100 transition-transform duration-700" data-alt="Over-ear headphones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA_rwtYbjuHMqyT7mSy5NJ9CCZynTK_Tg7BTKAksAZgg3Z7Jkbi7qS6R31qx8aK7HirUI_1j91tN-Gfg5HuxJ44md0bxi3iMNbSI50qzCkVm2FzBkGK7dP2W4LoKUx3rLdkoDa-PjtD9ovcPxDuNCoknpvyh3H8BjOeGvkiAhDpxEcdYKRbrSOfDlbp6EBN70NR0-Sq4h2cTJ9rVquFvzCa8xK2-gsnZKTxfF5_Y6xGMNAPJiYEAGC2tM8tjw0YphRf0fMH3jUV9U"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+<a href="checkout.html" class="bg-white text-black px-8 py-3 font-black text-[10px] uppercase tracking-widest hover:bg-primary transition-colors">Add to Cart</a>
+</div>
+</div>
+<div class="space-y-2">
+<h3 class="font-bold text-white uppercase tracking-wider text-sm group-hover:text-primary transition-colors">Beats Studio Pro</h3>
+<p class="text-slate-500 text-[10px] uppercase tracking-widest">Premium Wireless Audio</p>
+<p class="text-primary font-black text-lg mt-4">$349.99</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-32 bg-background border-t border-white/5">
+<div class="max-w-7xl mx-auto px-8">
+<div class="mb-20">
+<span class="text-primary text-[10px] font-black tracking-[0.4em] uppercase mb-4 block">Testimonials</span>
+<h2 class="text-5xl font-black tracking-tighter text-white">The Client Experience</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="flex flex-col gap-8 p-10 bg-surface/20 border border-white/5">
+<div class="flex text-primary gap-1">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-slate-300 font-light text-lg leading-relaxed italic">"The curation is exceptional. Every piece reflects a standard of quality that is increasingly rare today."</p>
+<div class="flex items-center gap-4 mt-auto">
+<div class="w-12 h-12 rounded-full border border-primary/30 flex items-center justify-center text-primary font-black text-xs">JD</div>
+<div>
+<h4 class="font-bold text-xs uppercase tracking-widest">Julian D.</h4>
+<p class="text-[9px] text-slate-500 uppercase tracking-widest">Verified Collector</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-8 p-10 bg-surface/20 border border-white/5">
+<div class="flex text-primary gap-1">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-slate-300 font-light text-lg leading-relaxed italic">"Authentic, premium, and seamless. The delivery process felt like a concierge service rather than a simple shipping."</p>
+<div class="flex items-center gap-4 mt-auto">
+<div class="w-12 h-12 rounded-full border border-primary/30 flex items-center justify-center text-primary font-black text-xs">MS</div>
+<div>
+<h4 class="font-bold text-xs uppercase tracking-widest">Marcus S.</h4>
+<p class="text-[9px] text-slate-500 uppercase tracking-widest">Elite Member</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-8 p-10 bg-surface/20 border border-white/5">
+<div class="flex text-primary gap-1">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+<p class="text-slate-300 font-light text-lg leading-relaxed italic">"LUXE has become my primary source for both tech and fragrance. The attention to detail is unmatched."</p>
+<div class="flex items-center gap-4 mt-auto">
+<div class="w-12 h-12 rounded-full border border-primary/30 flex items-center justify-center text-primary font-black text-xs">EL</div>
+<div>
+<h4 class="font-bold text-xs uppercase tracking-widest">Elena L.</h4>
+<p class="text-[9px] text-slate-500 uppercase tracking-widest">Curated Client</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-32 bg-background border-t border-white/5">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-32">
+<div>
+<span class="text-primary text-[10px] font-black tracking-[0.4em] uppercase mb-4 block">Concierge</span>
+<h2 class="text-5xl font-black tracking-tighter text-white mb-10">Contact Us</h2>
+<p class="text-slate-400 mb-16 text-lg font-light leading-relaxed">Our specialists are available to assist with private viewings, technical support, or personalized curation.</p>
+<div class="space-y-12">
+<div class="flex items-start gap-6">
+<span class="material-symbols-outlined text-primary font-light">location_on</span>
+<div>
+<h4 class="font-black text-[10px] uppercase tracking-[0.3em] mb-2 text-white">Global Headquarters</h4>
+<p class="text-slate-400 text-sm font-light">127 Avenue des Champs-Élysées, Paris, France</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<span class="material-symbols-outlined text-primary font-light">call</span>
+<div>
+<h4 class="font-black text-[10px] uppercase tracking-[0.3em] mb-2 text-white">Direct Line</h4>
+<p class="text-slate-400 text-sm font-light">+33 (0) 1 42 25 00 00</p>
+</div>
+</div>
+<div class="flex items-start gap-6">
+<span class="material-symbols-outlined text-primary font-light">mail</span>
+<div>
+<h4 class="font-black text-[10px] uppercase tracking-[0.3em] mb-2 text-white">Email Concierge</h4>
+<p class="text-slate-400 text-sm font-light">concierge@luxe-global.com</p>
+</div>
+</div>
+<div class="flex gap-6 pt-8">
+<a class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')"><span class="material-symbols-outlined text-lg">share</span></a>
+<a class="w-10 h-10 border border-white/10 flex items-center justify-center hover:border-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')"><span class="material-symbols-outlined text-lg">public</span></a>
+</div>
+</div>
+</div>
+<div>
+<form class="space-y-10">
+<div class="space-y-12">
+<div>
+<label class="block text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 mb-2">Name</label>
+<input class="w-full input-dark" placeholder="ENTER YOUR FULL NAME" type="text"/>
+</div>
+<div>
+<label class="block text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 mb-2">Email Address</label>
+<input class="w-full input-dark" placeholder="NAME@DOMAIN.COM" type="email"/>
+</div>
+<div>
+<label class="block text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 mb-2">Inquiry Message</label>
+<textarea class="w-full input-dark resize-none" placeholder="HOW MAY WE ASSIST YOU?" rows="4"></textarea>
+</div>
+</div>
+<button class="w-full py-6 bg-primary text-black font-black uppercase tracking-[0.3em] text-xs hover:bg-white transition-all">Send Inquiry</button>
+</form>
+</div>
+</div>
+</section>
+<footer class="bg-surface py-24 border-t border-white/5">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-20">
+<div class="space-y-8">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 48 48">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z"></path>
+</svg>
+</div>
+<a href="index.html" class="text-2xl font-black tracking-tighter text-white hover:text-primary transition-colors">LUXE</a>
+</div>
+<p class="text-slate-500 text-sm leading-relaxed font-light">
+                The pinnacle of retail excellence. Merging world-class technology with heritage luxury since 1994.
+            </p>
+</div>
+<div>
+<h4 class="text-white font-black uppercase tracking-[0.3em] text-[10px] mb-10">Collections</h4>
+<ul class="space-y-6 text-slate-500 text-xs font-bold uppercase tracking-widest">
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Precision Audio</a></li>
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Heritage Sport</a></li>
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Private Scent</a></li>
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Limited Drops</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-black uppercase tracking-[0.3em] text-[10px] mb-10">Company</h4>
+<ul class="space-y-6 text-slate-500 text-xs font-bold uppercase tracking-widest">
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Our Philosophy</a></li>
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Sustainability</a></li>
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Global Salons</a></li>
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Media</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-black uppercase tracking-[0.3em] text-[10px] mb-10">Assistance</h4>
+<ul class="space-y-6 text-slate-500 text-xs font-bold uppercase tracking-widest">
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Private Viewing</a></li>
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">The Concierge</a></li>
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Global Orders</a></li>
+<li><a class="hover:text-primary transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Member Portal</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto pt-20 mt-20 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8 text-slate-600 text-[9px] font-black uppercase tracking-[0.3em]">
+<p>© 2024 LUXE PREMIUM GLOBAL RETAIL GROUP. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-12">
+<a class="hover:text-white transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Legal</a>
+<a class="hover:text-white transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Privacy</a>
+<a class="hover:text-white transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Cookies</a>
+</div>
+</div>
+</footer>
+
+<script src="app.js"></script>
+</body></html>
