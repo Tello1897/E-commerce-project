@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Premium Product Collection | LUXE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2b90d",
+                        "accent-blue": "#3b82f6",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#0f0e0a",
+                        "surface-dark": "#1c1a14",
+                        "border-dark": "#332f24",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(15, 14, 10, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .product-card-glass {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .product-card-glass:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(242, 185, 13, 0.3);
+            box-shadow: 0 0 20px rgba(242, 185, 13, 0.1);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 selection:bg-primary selection:text-background-dark">
+    <!-- Navigation -->
+    <nav class="fixed top-0 z-50 w-full glass-nav border-b border-border-dark">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-12">
+                <div class="flex items-center gap-2 group cursor-pointer">
+                    <span class="material-symbols-outlined text-primary text-3xl">diamond</span>
+                    <a href="index.html"
+                        class="text-2xl font-black tracking-tighter text-white hover:text-primary transition-colors">LUXE</a>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-medium hover:text-primary transition-colors"
+                        href="products.html?category=tech">Tech</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors"
+                        href="products.html?category=sport">Sport</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors"
+                        href="products.html?category=lifestyle">Lifestyle</a>
+                    <a class="text-sm font-medium text-primary" href="products.html">New Arrivals</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="relative hidden lg:block">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+                    <input
+                        class="bg-surface-dark border-border-dark rounded-full pl-10 pr-4 py-2 text-sm w-64 focus:ring-primary focus:border-primary"
+                        placeholder="Search collection..." type="text" />
+                </div>
+                <button id="theme-toggle" class="hover:text-primary transition-colors mr-2">
+                    <span class="material-symbols-outlined theme-icon">light_mode</span>
+                </button>
+                <button class="hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">favorite</span>
+                </button>
+                <div class="relative cursor-pointer hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    <span
+                        class="absolute -top-1 -right-1 bg-primary text-background-dark text-[10px] font-bold px-1.5 rounded-full">3</span>
+                </div>
+                <div class="h-8 w-8 rounded-full overflow-hidden border border-border-dark bg-surface-dark">
+                    <img class="w-full h-full object-cover" data-alt="User profile avatar portrait"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIF7Y6pXpFbhfcT3YRo8KLUjJjMEeHf7u6oJW4IqudVXQHHxOWsVc6-J09_ZhjPi_t4ZTEsvmfvqrED3nWt02twWaBvfVEe779I71Wh4wzJDXGOpEdvQKVtN_4q60GcKq8iJxGQ0Oa0fuMASQVzFIYBZefjTfvhaJRO7Tn-_sm8qaqlPlFNjvOhE1FQD894VbYOXRU5ZqGWAa_FqYWC48FY-ie35cs1TlQXEvR7XbfKG4ahsRvWtPw3CyMNdoQcym064HsWnTr4do" />
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-7xl mx-auto px-6 pt-32 pb-20">
+        <!-- Header Section -->
+        <div class="mb-12">
+            <nav class="flex gap-2 text-xs font-medium text-slate-500 mb-4 uppercase tracking-widest">
+                <a class="hover:text-primary transition-colors" href="index.html">Home</a>
+                <span>/</span>
+                <a class="hover:text-primary transition-colors" href="products.html">Collections</a>
+                <span>/</span>
+                <span class="text-slate-300">High-End Tech</span>
+            </nav>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <h2 class="text-5xl font-extrabold text-white mb-4 tracking-tight">Premium Tech <span
+                            class="text-primary">.</span></h2>
+                    <p class="text-slate-400 max-w-xl text-lg font-light leading-relaxed">Discover a curated selection
+                        of world-class technology, designed for performance and crafted for elegance.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-sm text-slate-400">Sort by:</span>
+                    <select
+                        class="bg-surface-dark border-border-dark rounded-lg text-sm px-4 py-2 focus:ring-primary focus:border-primary min-w-[160px]">
+                        <option>Featured</option>
+                        <option>Newest Arrivals</option>
+                        <option>Price: High to Low</option>
+                        <option>Price: Low to High</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-col lg:flex-row gap-10">
+            <!-- Sidebar Filters -->
+            <aside class="w-full lg:w-72 flex-shrink-0 space-y-8">
+                <!-- Categories Accordion -->
+                <div class="space-y-4">
+                    <h3
+                        class="text-xs font-bold uppercase tracking-widest text-slate-500 border-b border-border-dark pb-2">
+                        Categories</h3>
+                    <details class="group" open="">
+                        <summary
+                            class="flex justify-between items-center cursor-pointer list-none py-2 text-slate-200 hover:text-primary transition-colors">
+                            <span class="text-sm font-medium">Audio &amp; Sound</span>
+                            <span
+                                class="material-symbols-outlined text-sm group-open:rotate-180 transition-transform">expand_more</span>
+                        </summary>
+                        <div class="pl-4 pt-2 space-y-3 text-sm text-slate-400">
+                            <label class="flex items-center gap-3 cursor-pointer hover:text-white"><input
+                                    class="rounded border-border-dark bg-surface-dark text-primary focus:ring-primary"
+                                    type="checkbox" />Headphones</label>
+                            <label class="flex items-center gap-3 cursor-pointer hover:text-white"><input
+                                    class="rounded border-border-dark bg-surface-dark text-primary focus:ring-primary"
+                                    type="checkbox" />Speakers</label>
+                            <label class="flex items-center gap-3 cursor-pointer hover:text-white"><input
+                                    class="rounded border-border-dark bg-surface-dark text-primary focus:ring-primary"
+                                    type="checkbox" />Turntables</label>
+                        </div>
+                    </details>
+                    <details class="group">
+                        <summary
+                            class="flex justify-between items-center cursor-pointer list-none py-2 text-slate-200 hover:text-primary transition-colors">
+                            <span class="text-sm font-medium">Wearables</span>
+                            <span
+                                class="material-symbols-outlined text-sm group-open:rotate-180 transition-transform">expand_more</span>
+                        </summary>
+                    </details>
+                    <details class="group">
+                        <summary
+                            class="flex justify-between items-center cursor-pointer list-none py-2 text-slate-200 hover:text-primary transition-colors">
+                            <span class="text-sm font-medium">Computing</span>
+                            <span
+                                class="material-symbols-outlined text-sm group-open:rotate-180 transition-transform">expand_more</span>
+                        </summary>
+                    </details>
+                </div>
+                <!-- Price Range -->
+                <div class="space-y-4">
+                    <h3
+                        class="text-xs font-bold uppercase tracking-widest text-slate-500 border-b border-border-dark pb-2">
+                        Price Range</h3>
+                    <div class="pt-4 px-2">
+                        <div class="h-1 w-full bg-border-dark rounded relative">
+                            <div class="absolute h-full w-2/3 bg-primary left-0 rounded"></div>
+                            <div
+                                class="absolute h-4 w-4 bg-primary rounded-full -top-1.5 left-0 border-2 border-background-dark">
+                            </div>
+                            <div
+                                class="absolute h-4 w-4 bg-primary rounded-full -top-1.5 left-2/3 border-2 border-background-dark">
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-4 text-xs font-medium text-slate-300">
+                            <span>$0</span>
+                            <span>$5,000+</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Brands -->
+                <div class="space-y-4">
+                    <h3
+                        class="text-xs font-bold uppercase tracking-widest text-slate-500 border-b border-border-dark pb-2">
+                        Premium Brands</h3>
+                    <div class="space-y-3 pt-2">
+                        <label class="flex items-center gap-3 cursor-pointer text-sm text-slate-400 hover:text-white">
+                            <input class="rounded border-border-dark bg-surface-dark text-primary focus:ring-primary"
+                                type="checkbox" /> Bang &amp; Olufsen
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer text-sm text-slate-400 hover:text-white">
+                            <input class="rounded border-border-dark bg-surface-dark text-primary focus:ring-primary"
+                                type="checkbox" /> Master &amp; Dynamic
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer text-sm text-slate-400 hover:text-white">
+                            <input class="rounded border-border-dark bg-surface-dark text-primary focus:ring-primary"
+                                type="checkbox" /> Leica
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer text-sm text-slate-400 hover:text-white">
+                            <input class="rounded border-border-dark bg-surface-dark text-primary focus:ring-primary"
+                                type="checkbox" /> Devialet
+                        </label>
+                    </div>
+                </div>
+                <!-- Ratings -->
+                <div class="space-y-4">
+                    <h3
+                        class="text-xs font-bold uppercase tracking-widest text-slate-500 border-b border-border-dark pb-2">
+                        Customer Rating</h3>
+                    <div class="space-y-2 pt-2">
+                        <div class="flex items-center gap-2 cursor-pointer group">
+                            <div class="flex text-primary">
+                                <span class="material-symbols-outlined text-lg fill-1">star</span>
+                                <span class="material-symbols-outlined text-lg fill-1">star</span>
+                                <span class="material-symbols-outlined text-lg fill-1">star</span>
+                                <span class="material-symbols-outlined text-lg fill-1">star</span>
+                                <span class="material-symbols-outlined text-lg">star</span>
+                            </div>
+                            <span class="text-xs text-slate-400 group-hover:text-white">&amp; Up</span>
+                        </div>
+                    </div>
+                </div>
+                <button
+                    class="w-full py-3 bg-border-dark hover:bg-surface-dark text-white text-xs font-bold uppercase tracking-widest rounded-lg transition-colors border border-transparent hover:border-primary/30">
+                    Reset All Filters
+                </button>
+            </aside>
+            <!-- Product Grid -->
+            <div class="flex-1">
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                    <!-- Product Card 1 -->
+                    <div class="product-card-glass rounded-2xl overflow-hidden group flex flex-col">
+                        <div class="relative aspect-square bg-surface-dark p-6 overflow-hidden">
+                            <span
+                                class="absolute top-4 left-4 z-10 bg-primary/20 text-primary text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-tighter">New</span>
+                            <img class="w-full h-full object-contain mix-blend-lighten group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Premium silver wireless over-ear headphones"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwXs9n7MDsYOh44jpoj9S-nHTiwyE-YngNHr7lH2F18xnlKnempusM37kCqEx0WhXmbl0Wv9lgU3OdJDJp-WkcGykpNdufE39u2N8egtxSCnT8zGgY2PlCCECC9aypJvz_nuA_x2IKsbprH4bjHXBMHkP6qUPnGmonPBwU_UddPKltUlX4QkMG4ruhRRMgQqH8qKSYIToJukxFMSbham7iT_z0w9GcGINDRXoIOTydauLk1HM1T96mPbw1yrEnETPu8pqDY5PhdTw" />
+                            <div
+                                class="absolute bottom-4 left-0 right-0 px-4 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
+                                <button
+                                    class="w-full bg-primary text-background-dark py-3 px-6 rounded-xl font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Bang &amp;
+                                    Olufsen</span>
+                                <button class="text-slate-500 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">favorite</span>
+                                </button>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2 line-clamp-1">Beoplay H95 Heritage Edition</h3>
+                            <p class="text-primary font-black text-xl mb-4">$899.00</p>
+                            <div class="flex items-center gap-1 mt-auto">
+                                <div class="flex text-primary">
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500">(124)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 2 -->
+                    <div class="product-card-glass rounded-2xl overflow-hidden group flex flex-col">
+                        <div class="relative aspect-square bg-surface-dark p-6 overflow-hidden">
+                            <span
+                                class="absolute top-4 left-4 z-10 bg-accent-blue/20 text-accent-blue text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-tighter">Sale</span>
+                            <img class="w-full h-full object-contain mix-blend-lighten group-hover:scale-110 transition-transform duration-500"
+                                data-alt="High-end minimalist designer watch"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXcvUOxHyDxV6a-tStyFLrBq3My2iG9x4f8-rtVgAvqmPcOWxcKswdwfHNUBgFm4_zqZyTuoA6LN648jKTxxGQLXN7Wos7hShJgLeI-_aQafuJx4I3AmyaHzZar5tYGmf1I2HeIz82wVmSvEk1hewjVKUsgClSww4S-LpdxhxcPcFdcGaCM2_wmvNK9b3QuZecB394nbDQSxHDPBNsXqWa2ggl5uH0qc0QSrWil4NHY0sMIBOJ6TERxm6prN-o-K35181vUXRT1Zc" />
+                            <div
+                                class="absolute bottom-4 left-0 right-0 px-4 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
+                                <button
+                                    class="w-full bg-primary text-background-dark py-3 px-6 rounded-xl font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <span
+                                    class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Nomad</span>
+                                <button class="text-slate-500 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">favorite</span>
+                                </button>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2 line-clamp-1">Lunar Titanium Chronograph</h3>
+                            <p class="text-primary font-black text-xl mb-4">$1,250.00 <span
+                                    class="text-sm font-normal text-slate-500 line-through ml-2">$1,400</span></p>
+                            <div class="flex items-center gap-1 mt-auto">
+                                <div class="flex text-primary">
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs">star</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500">(82)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 3 -->
+                    <div class="product-card-glass rounded-2xl overflow-hidden group flex flex-col">
+                        <div class="relative aspect-square bg-surface-dark p-6 overflow-hidden">
+                            <img class="w-full h-full object-contain mix-blend-lighten group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Classic black over-ear studio headphones"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIeTfX_1gg6K1EuTqm59zDro-IHNpFWx7je-vq6hmZ9DTPzS2cw0Lie_ZC0pw7vipm4UlXfBXcEa4uaZwE1-I_VwhFmp25_6FjCmjVnUR11ufPDU9MKYaj8wKdZHaP5m4cJqAsFI13K-OLnt-sEmkqVFK6qswYQ2anZEmhivyqucakXnULL8bslINbm91kEdU171jQI0SEOMoYhvarzYg4o8APewoBK5gaRXahmGIec4tpZB0BGgmnCHt4oJp6H5bc5tj_-BJ98WI" />
+                            <div
+                                class="absolute bottom-4 left-0 right-0 px-4 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
+                                <button
+                                    class="w-full bg-primary text-background-dark py-3 px-6 rounded-xl font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Master
+                                    &amp; Dynamic</span>
+                                <button class="text-slate-500 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">favorite</span>
+                                </button>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2 line-clamp-1">MW75 Active Noise Cancelling</h3>
+                            <p class="text-primary font-black text-xl mb-4">$599.00</p>
+                            <div class="flex items-center gap-1 mt-auto">
+                                <div class="flex text-primary">
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500">(215)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 4 -->
+                    <div class="product-card-glass rounded-2xl overflow-hidden group flex flex-col">
+                        <div class="relative aspect-square bg-surface-dark p-6 overflow-hidden">
+                            <img class="w-full h-full object-contain mix-blend-lighten group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Professional designer leather watch"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAX1hswnpisI6P_SIX4aFZRqNpo6ufGeWM6bmpsZ5wEjdYp53EjylEpAmdfTmVctgAf7VH6OwKmnHGydxLkfBtGMtjwH0N0sms7JcQhIg1UXjaA09C6YREkwMAQgFjRbwZayGHZEHhRNOnAG6GsgU68-y1iWKz5lYfowJIHctnY5vVun4P-79Dfh7BG1V6qmCz19YxdCar_M-sKv-zr0Mc6O1_88mEWtJbp1aQY4Ik_E0_uN2xIAMD5TeGkrEBuH3RRI4KYbQfsSzk" />
+                            <div
+                                class="absolute bottom-4 left-0 right-0 px-4 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
+                                <button
+                                    class="w-full bg-primary text-background-dark py-3 px-6 rounded-xl font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <span
+                                    class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Apple</span>
+                                <button class="text-slate-500 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">favorite</span>
+                                </button>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2 line-clamp-1">Apple Watch Hermes Edition</h3>
+                            <p class="text-primary font-black text-xl mb-4">$1,299.00</p>
+                            <div class="flex items-center gap-1 mt-auto">
+                                <div class="flex text-primary">
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500">(56)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 5 -->
+                    <div class="product-card-glass rounded-2xl overflow-hidden group flex flex-col">
+                        <div class="relative aspect-square bg-surface-dark p-6 overflow-hidden">
+                            <span
+                                class="absolute top-4 left-4 z-10 bg-primary/20 text-primary text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-tighter">New</span>
+                            <img class="w-full h-full object-contain mix-blend-lighten group-hover:scale-110 transition-transform duration-500"
+                                data-alt="High performance sleek silver laptop"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxnaJgdQswaBMg4w0nIIKsUDI52zESoixBb1tsFaL1rB5W0iez5RYrw3i2knJlWvGIER-mfjmWCUy_QUDLuk-OzCOA2_skXITdBYzk_gC-qpUO9gTuvSl5OzeNyBPBN2jyJYCLVPoSH71UzLG5FsZFWFU3V0zzCZWx27ZBUMmV2Lta6T5b9sw23GA4rPWW8EHCr36-DMTMM69MWMDRbECfe8zu_1wxlA63RSAqaIUxXLl_nMiRg8V0vPu-gIMrSIO7J0DW8xE2HFA" />
+                            <div
+                                class="absolute bottom-4 left-0 right-0 px-4 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
+                                <button
+                                    class="w-full bg-primary text-background-dark py-3 px-6 rounded-xl font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <span
+                                    class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Razer</span>
+                                <button class="text-slate-500 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">favorite</span>
+                                </button>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2 line-clamp-1">Blade 16 Mercury Edition</h3>
+                            <p class="text-primary font-black text-xl mb-4">$3,599.00</p>
+                            <div class="flex items-center gap-1 mt-auto">
+                                <div class="flex text-primary">
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500">(31)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Product Card 6 -->
+                    <div class="product-card-glass rounded-2xl overflow-hidden group flex flex-col">
+                        <div class="relative aspect-square bg-surface-dark p-6 overflow-hidden">
+                            <img class="w-full h-full object-contain mix-blend-lighten group-hover:scale-110 transition-transform duration-500"
+                                data-alt="Premium audiophile black headphones"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGJCHaFdm4TAVwoOTh7f-EzHVQC0Fl2ZG1Gp0qApVAy7xCK42WTOUiEeYiZVGHjvsRFALMllDVZDr2uk3ZIVffVNUENzlBwIb2Z-EUl513qlhRWAbLWN_GVjHz1ogVMC5dHIu0Y5-ATeF4pF3GA8DjvEBPPFh2VIhF4JeK8W1Dgh5eK_dtMKC9NML25L86sN1U7iKBgV6n2DSuAFBptPehcFGoWBdGBC1yP1-fYnj_kp_fD7DRafUDZ7nPFVGkNi9e4BS4M1B7IzY" />
+                            <div
+                                class="absolute bottom-4 left-0 right-0 px-4 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-2 group-hover:translate-y-0">
+                                <button
+                                    class="w-full bg-primary text-background-dark py-3 px-6 rounded-xl font-bold text-sm shadow-xl flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-lg">add_shopping_cart</span>
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <span
+                                    class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Sennheiser</span>
+                                <button class="text-slate-500 hover:text-primary transition-colors">
+                                    <span class="material-symbols-outlined text-xl">favorite</span>
+                                </button>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2 line-clamp-1">HD 800 S Audiophile</h3>
+                            <p class="text-primary font-black text-xl mb-4">$1,799.00</p>
+                            <div class="flex items-center gap-1 mt-auto">
+                                <div class="flex text-primary">
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs fill-1">star</span>
+                                    <span class="material-symbols-outlined text-xs">star</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500">(112)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pagination -->
+                <div class="mt-16 flex justify-center items-center gap-4">
+                    <button
+                        class="h-10 w-10 flex items-center justify-center rounded-lg border border-border-dark hover:bg-surface-dark text-slate-400">
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <button
+                        class="h-10 w-10 flex items-center justify-center rounded-lg bg-primary text-background-dark font-bold">1</button>
+                    <button
+                        class="h-10 w-10 flex items-center justify-center rounded-lg border border-border-dark hover:bg-surface-dark">2</button>
+                    <button
+                        class="h-10 w-10 flex items-center justify-center rounded-lg border border-border-dark hover:bg-surface-dark">3</button>
+                    <span class="text-slate-600">...</span>
+                    <button
+                        class="h-10 w-10 flex items-center justify-center rounded-lg border border-border-dark hover:bg-surface-dark text-slate-400">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-dark border-t border-border-dark pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-2xl">diamond</span>
+                        <h2 class="text-xl font-black tracking-tighter text-white">LUXE</h2>
+                    </div>
+                    <p class="text-slate-400 text-sm font-light leading-relaxed">Defining the next generation of premium
+                        luxury e-commerce. Curating excellence since 2024.</p>
+                    <div class="flex gap-4">
+                        <a class="h-10 w-10 rounded-full border border-border-dark flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary transition-all"
+                            href="javascript:alert(\'Sezione in arrivo!\')">
+                            <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                                <path
+                                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z">
+                                </path>
+                            </svg>
+                        </a>
+                        <a class="h-10 w-10 rounded-full border border-border-dark flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary transition-all"
+                            href="javascript:alert(\'Sezione in arrivo!\')">
+                            <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.266.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z">
+                                </path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-widest">Company</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li><a class="hover:text-primary transition-colors"
+                                href="javascript:alert(\'Sezione in arrivo!\')">About Us</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="javascript:alert(\'Sezione in arrivo!\')">Our Boutiques</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="javascript:alert(\'Sezione in arrivo!\')">Careers</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="javascript:alert(\'Sezione in arrivo!\')">Affiliates</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-widest">Concierge</h4>
+                    <ul class="space-y-4 text-sm text-slate-400">
+                        <li><a class="hover:text-primary transition-colors"
+                                href="javascript:alert(\'Sezione in arrivo!\')">Shipping &amp; Returns</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="javascript:alert(\'Sezione in arrivo!\')">Private Shopping</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="javascript:alert(\'Sezione in arrivo!\')">Warranty &amp; Repairs</a></li>
+                        <li><a class="hover:text-primary transition-colors"
+                                href="javascript:alert(\'Sezione in arrivo!\')">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-sm uppercase tracking-widest">Newsletter</h4>
+                    <p class="text-sm text-slate-400 mb-6">Join the LUXE circle for exclusive access to private
+                        launches.</p>
+                    <div class="relative">
+                        <input
+                            class="w-full bg-background-dark border-border-dark rounded-lg pl-4 pr-12 py-3 text-sm focus:ring-primary focus:border-primary"
+                            placeholder="Email Address" type="email" />
+                        <button
+                            class="absolute right-2 top-1/2 -translate-y-1/2 text-primary hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-border-dark flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-[10px] text-slate-500 uppercase tracking-widest">© 2024 LUXE Premium E-commerce. All
+                    rights reserved.</p>
+                <div class="flex gap-8 text-[10px] text-slate-500 uppercase tracking-widest">
+                    <a class="hover:text-white transition-colors"
+                        href="javascript:alert(\'Sezione in arrivo!\')">Privacy Policy</a>
+                    <a class="hover:text-white transition-colors" href="javascript:alert(\'Sezione in arrivo!\')">Terms
+                        of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+
+</html>
