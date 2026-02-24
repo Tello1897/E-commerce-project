@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Premium Luxury Checkout</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2b90d",
+                        "background-light": "#f8f8f5",
+                        "background-dark": "#0a0a08",
+                        "neutral-gold": "#2a2618",
+                        "border-gold": "#3d3621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .glass-panel {
+            background: rgba(42, 38, 24, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(242, 185, 13, 0.1);
+        }
+
+        .input-focus-gold:focus {
+            border-color: #f2b90d;
+            box-shadow: 0 0 0 1px rgba(242, 185, 13, 0.2);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen font-display">
+    <!-- Top Navigation -->
+    <header class="border-b border-border-gold/50 px-6 py-6 lg:px-20">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="text-primary">
+                    <svg class="w-8 h-8" fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z">
+                        </path>
+                    </svg>
+                </div>
+                <a href="index.html"
+                    class="text-2xl font-black tracking-tighter uppercase hover:text-primary transition-colors">Luxe</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" class="hover:text-primary transition-colors">
+                    <span class="material-symbols-outlined theme-icon">light_mode</span>
+                </button>
+                <div class="flex items-center gap-2 bg-neutral-gold px-4 py-2 rounded-lg border border-border-gold/30">
+                    <span class="material-symbols-outlined text-primary text-sm">lock</span>
+                    <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Secure Checkout</span>
+                </div>
+            </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-6 lg:px-20 py-12">
+        <!-- Progress Stepper -->
+        <div class="mb-16 max-w-2xl mx-auto">
+            <div class="flex items-center justify-between relative">
+                <div class="absolute top-1/2 left-0 w-full h-[1px] bg-border-gold -z-10"></div>
+                <div class="flex flex-col items-center gap-3">
+                    <div class="w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20"></div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-primary">Shipping</span>
+                </div>
+                <div class="flex flex-col items-center gap-3">
+                    <div class="w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20"></div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-primary">Payment</span>
+                </div>
+                <div class="flex flex-col items-center gap-3">
+                    <div class="w-4 h-4 rounded-full bg-neutral-gold border border-border-gold"></div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-slate-500">Review</span>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+            <!-- Left Column: Forms -->
+            <div class="lg:col-span-7 space-y-12">
+                <!-- Contact Information -->
+                <section>
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="text-3xl font-black tracking-tight">01</span>
+                        <h2 class="text-2xl font-bold">Contact Information</h2>
+                    </div>
+                    <div class="grid grid-cols-1 gap-6">
+                        <div class="group">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Email
+                                Address</label>
+                            <input
+                                class="w-full bg-neutral-gold/20 border-border-gold/50 rounded-lg h-14 px-5 text-slate-100 placeholder:text-slate-600 focus:ring-0 input-focus-gold transition-all"
+                                placeholder="alexander@prestige.com" type="email" />
+                        </div>
+                    </div>
+                </section>
+                <!-- Shipping Address -->
+                <section>
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="text-3xl font-black tracking-tight">02</span>
+                        <h2 class="text-2xl font-bold">Shipping Address</h2>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="col-span-1">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">First
+                                Name</label>
+                            <input
+                                class="w-full bg-neutral-gold/20 border-border-gold/50 rounded-lg h-14 px-5 text-slate-100 placeholder:text-slate-600 focus:ring-0 input-focus-gold transition-all"
+                                placeholder="Alexander" type="text" />
+                        </div>
+                        <div class="col-span-1">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Last
+                                Name</label>
+                            <input
+                                class="w-full bg-neutral-gold/20 border-border-gold/50 rounded-lg h-14 px-5 text-slate-100 placeholder:text-slate-600 focus:ring-0 input-focus-gold transition-all"
+                                placeholder="Vane" type="text" />
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Street
+                                Address</label>
+                            <input
+                                class="w-full bg-neutral-gold/20 border-border-gold/50 rounded-lg h-14 px-5 text-slate-100 placeholder:text-slate-600 focus:ring-0 input-focus-gold transition-all"
+                                placeholder="125 Mayfair Gardens" type="text" />
+                        </div>
+                        <div class="col-span-1">
+                            <label
+                                class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">City</label>
+                            <input
+                                class="w-full bg-neutral-gold/20 border-border-gold/50 rounded-lg h-14 px-5 text-slate-100 placeholder:text-slate-600 focus:ring-0 input-focus-gold transition-all"
+                                placeholder="London" type="text" />
+                        </div>
+                        <div class="col-span-1">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Postal
+                                Code</label>
+                            <input
+                                class="w-full bg-neutral-gold/20 border-border-gold/50 rounded-lg h-14 px-5 text-slate-100 placeholder:text-slate-600 focus:ring-0 input-focus-gold transition-all"
+                                placeholder="W1J 8HT" type="text" />
+                        </div>
+                    </div>
+                </section>
+                <!-- Payment Method -->
+                <section>
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="text-3xl font-black tracking-tight">03</span>
+                        <h2 class="text-2xl font-bold">Payment Method</h2>
+                    </div>
+                    <div class="space-y-4">
+                        <label
+                            class="flex items-center justify-between p-5 rounded-xl border-2 border-primary bg-primary/5 cursor-pointer">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-5 h-5 rounded-full border-2 border-primary flex items-center justify-center">
+                                    <div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+                                </div>
+                                <span class="font-bold">Credit Card</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <div
+                                    class="w-10 h-6 bg-slate-800 rounded flex items-center justify-center text-[10px] font-bold">
+                                    VISA</div>
+                                <div
+                                    class="w-10 h-6 bg-slate-800 rounded flex items-center justify-center text-[10px] font-bold">
+                                    MC</div>
+                            </div>
+                        </label>
+                        <label
+                            class="flex items-center justify-between p-5 rounded-xl border border-border-gold/50 bg-neutral-gold/10 cursor-pointer hover:border-border-gold transition-colors">
+                            <div class="flex items-center gap-4">
+                                <div
+                                    class="w-5 h-5 rounded-full border-2 border-border-gold flex items-center justify-center">
+                                </div>
+                                <span class="font-bold text-slate-400">Apple Pay</span>
+                            </div>
+                            <span class="material-symbols-outlined text-slate-400">brand_awareness</span>
+                        </label>
+                        <div class="mt-8 grid grid-cols-2 gap-6 pt-4">
+                            <div class="col-span-2">
+                                <label
+                                    class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Card
+                                    Number</label>
+                                <input
+                                    class="w-full bg-neutral-gold/20 border-border-gold/50 rounded-lg h-14 px-5 text-slate-100 placeholder:text-slate-600 focus:ring-0 input-focus-gold transition-all"
+                                    placeholder="•••• •••• •••• ••••" type="text" />
+                            </div>
+                            <div class="col-span-1">
+                                <label
+                                    class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">Expiry
+                                    Date</label>
+                                <input
+                                    class="w-full bg-neutral-gold/20 border-border-gold/50 rounded-lg h-14 px-5 text-slate-100 placeholder:text-slate-600 focus:ring-0 input-focus-gold transition-all"
+                                    placeholder="MM/YY" type="text" />
+                            </div>
+                            <div class="col-span-1">
+                                <label
+                                    class="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">CVC</label>
+                                <input
+                                    class="w-full bg-neutral-gold/20 border-border-gold/50 rounded-lg h-14 px-5 text-slate-100 placeholder:text-slate-600 focus:ring-0 input-focus-gold transition-all"
+                                    placeholder="•••" type="text" />
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <!-- Right Column: Order Summary (Sticky) -->
+            <div class="lg:col-span-5">
+                <div class="sticky top-12 glass-panel p-8 rounded-2xl shadow-2xl">
+                    <h3 class="text-xl font-bold mb-8 flex items-center justify-between">
+                        Order Summary
+                        <span
+                            class="text-xs font-bold uppercase tracking-widest text-slate-500 bg-border-gold/30 px-3 py-1 rounded-full">2
+                            Items</span>
+                    </h3>
+                    <!-- Products -->
+                    <div class="space-y-6 mb-8">
+                        <div class="flex gap-4">
+                            <div class="w-20 h-24 bg-neutral-gold rounded-lg overflow-hidden flex-shrink-0">
+                                <img class="w-full h-full object-cover"
+                                    data-alt="Minimalist luxury designer wristwatch in black"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuArsoRXBb6uWdhV5y5Hv95N7I6HrfbQtUJ5mlYizficzKkExzBaKvSN_B5lMhKKLisHvJBNb-0vrWbwoX0n5NzrC5fAImk7jomukyW9DsTJ7MRWx_-ivTC2_UNiW6DCmfDwxJh_CSeRoOzBRdyG5F21w7a-POdXGGhrwSUkNyKVmrmarqcrXB-uG4tputqGak--fOOpIBTXQw8mtOqSmJ-aSCzsO6qLIXuJlGDXBmYlOl0KKKT69PqR0rG8hBONwu0E1wQTDhtLlL4" />
+                            </div>
+                            <div class="flex-1 flex flex-col justify-center">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="font-bold text-slate-100">Midnight Chronograph</h4>
+                                    <span class="font-bold">$1,250.00</span>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-1">Matte Black / 42mm</p>
+                                <p class="text-xs text-slate-400 mt-2">Qty: 1</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-20 h-24 bg-neutral-gold rounded-lg overflow-hidden flex-shrink-0">
+                                <img class="w-full h-full object-cover" data-alt="Premium handmade leather card holder"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDayaC3ifclnXM7bWXcoutCDbWjIdB2Vm25g-72AdR2OUk4Xp5j3Bh1ZhnGJhy5k16Lz9ujnSuB2L8m0Y9eNsxvarakJiBHYfbA_cnXyhrrSfhS4SSpGPfUnJyKa3VklLsQxDSB6qg0welz6NEYK0UhfJugHzzIq7sdiBwo59HKjnV5DDiPCz4UUKglAg2EEf0X8Ipx3few0vpJ1z1CWfQLqtIaVMVXfUbAAOiwaa2IK8hajO9lKIv-A0g_Qr_atEv-tqjT9ykg600" />
+                            </div>
+                            <div class="flex-1 flex flex-col justify-center">
+                                <div class="flex justify-between items-start">
+                                    <h4 class="font-bold text-slate-100">Calfskin Card Holder</h4>
+                                    <span class="font-bold">$245.00</span>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-1">Chestnut Brown</p>
+                                <p class="text-xs text-slate-400 mt-2">Qty: 1</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h-[1px] bg-border-gold/50 mb-8"></div>
+                    <!-- Costs -->
+                    <div class="space-y-4 mb-8">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-500">Subtotal</span>
+                            <span class="text-slate-100 font-medium">$1,495.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-500">Shipping (Express)</span>
+                            <span class="text-slate-100 font-medium">$25.00</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-slate-500">Taxes</span>
+                            <span class="text-slate-100 font-medium">$124.50</span>
+                        </div>
+                    </div>
+                    <div class="h-[1px] bg-border-gold/50 mb-8"></div>
+                    <div class="flex justify-between items-end mb-10">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Total Amount</p>
+                            <p class="text-4xl font-black text-primary tracking-tighter">$1,644.50</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[10px] text-slate-600 uppercase">Prices include VAT where applicable</p>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full bg-primary hover:bg-primary/90 text-background-dark font-black uppercase tracking-[0.2em] h-16 rounded-lg transition-all shadow-[0_10px_30px_-10px_rgba(242,185,13,0.5)] flex items-center justify-center gap-3 active:scale-[0.98]">
+                        Place Order
+                        <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                    </button>
+                    <p class="text-center text-[11px] text-slate-600 mt-6 leading-relaxed">
+                        By placing your order, you agree to our <a class="underline hover:text-primary"
+                            href="javascript:alert(\'Sezione in arrivo!\')">Terms of Service</a> and <a
+                            class="underline hover:text-primary" href="javascript:alert(\'Sezione in arrivo!\')">Privacy
+                            Policy</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="mt-20 py-12 border-t border-border-gold/30">
+        <div class="max-w-7xl mx-auto px-6 text-center space-y-4">
+            <div class="flex justify-center gap-8 mb-6">
+                <span class="material-symbols-outlined text-slate-700">security</span>
+                <span class="material-symbols-outlined text-slate-700">package_2</span>
+                <span class="material-symbols-outlined text-slate-700">published_with_changes</span>
+            </div>
+            <p class="text-slate-600 text-xs font-bold uppercase tracking-widest">© 2024 LUXE PRESTIGE LTD. ALL RIGHTS
+                RESERVED.</p>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+</body>
+
+</html>
